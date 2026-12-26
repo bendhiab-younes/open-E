@@ -1,0 +1,9 @@
+*.db
+*.db-shm
+*.db-wal
+*.pyc
+.DS_Store
+__pycache__/
+docs/
+github-copilot/
+opencode/
