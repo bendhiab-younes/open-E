@@ -38,7 +38,8 @@ input, textarea {
   border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: 7px 0;
 }
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: .7; }
-input:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+input:focus, textarea:focus { border-bottom-color: var(--ink); }
+input:focus:not(:focus-visible), textarea:focus:not(:focus-visible) { outline: none; }
 :focus-visible { outline: 2px solid var(--carbon); outline-offset: 2px; }
 .pill {
   font: 500 11px/1 var(--mono); padding: 3px 6px; border-radius: 2px;
@@ -49,6 +50,7 @@ input:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
 .pill.clicked { color: var(--carbon); }
 .pill.robot { color: var(--muted); border-style: dashed; }
 .empty { padding: 28px 0; }
+.art { display: block; width: 88px; height: 88px; margin-bottom: 12px; }
 .empty-title { font-weight: 650; font-size: 15px; margin-bottom: 4px; }
 .cmd {
   display: block; margin-top: 10px; padding: 8px 10px; background: var(--paper-2);

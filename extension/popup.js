@@ -49,6 +49,7 @@ function offline(e) {
       el("p", {}, e.message));
   }
   return el("section", { class: "empty" },
+    el("img", { class: "art", src: "art/mug.svg", alt: "" }),
     el("p", { class: "empty-title" }, "The server's out to lunch."),
     el("p", { class: "muted" }, "Start it in a terminal, then reopen this popup:"),
     el("code", { class: "mono cmd" }, START_CMD));
@@ -137,6 +138,7 @@ async function refreshRecent() {
 function recent(trackers) {
   if (!trackers.length) {
     return el("section", { class: "empty" },
+      el("img", { class: "art", src: "art/paper.svg", alt: "" }),
       el("p", { class: "empty-title" }, "No memos filed yet."),
       el("p", { class: "muted" }, "File one above. We'll tap you on the shoulder when it's read."));
   }

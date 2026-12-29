@@ -34,6 +34,7 @@ function offline(e) {
     return el("section", { class: "empty" }, el("p", { class: "empty-title" }, "Something jammed the copier."), el("p", { class: "error" }, e.message));
   }
   return el("section", { class: "empty" },
+    el("img", { class: "art", src: "art/mug.svg", alt: "" }),
     el("p", { class: "empty-title" }, "The server's out to lunch."),
     el("p", { class: "muted" }, "Start it in a terminal and this page will pick it up:"),
     el("code", { class: "mono cmd" }, START_CMD));
@@ -45,6 +46,7 @@ async function ledger(id) {
   const { trackers } = await call("/api/trackers?limit=200");
   if (!trackers.length) {
     return el("section", { class: "empty" },
+      el("img", { class: "art", src: "art/paper.svg", alt: "" }),
       el("p", { class: "empty-title" }, "The ledger is empty."),
       el("p", { class: "muted" }, "File a memo from the toolbar popup and it shows up here."));
   }
@@ -102,6 +104,7 @@ function linksBlock(t) {
 function timeline(t) {
   if (!t.events.length) {
     return el("section", { class: "block empty" },
+      el("img", { class: "art", src: "art/beet.svg", alt: "" }),
       el("p", { class: "empty-title" }, "No one's opened it. Not even Toby."),
       el("p", { class: "muted" }, "You'll get a notification the second they do."));
   }
@@ -129,7 +132,8 @@ function timeline(t) {
 
 async function dundies() {
   const { leaderboard, awards } = await call("/api/awards");
-  const head = el("header", {}, el("span", { class: "eyebrow" }, "Last 7 days"), el("h1", {}, "The Dundies"));
+  const head = el("header", {}, el("span", { class: "eyebrow" }, "Last 7 days"), el("h1", {}, "The Dundies"),
+    el("img", { class: "art", src: "art/trophy.svg", alt: "" }));
   if (!leaderboard.length) {
     return el("section", { class: "dundies" }, head,
       el("div", { class: "empty" },
